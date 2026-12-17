@@ -329,6 +329,7 @@ function initLightbox() {
   const prevBtn = document.getElementById('lightboxPrev');
   const nextBtn = document.getElementById('lightboxNext');
   const imgEl = document.getElementById('lightboxImg');
+  const mediaWrap = document.getElementById('lightboxMedia');
   const tagEl = document.getElementById('lightboxTag');
   const titleEl = document.getElementById('lightboxTitle');
   const descEl = document.getElementById('lightboxDesc');
@@ -358,9 +359,29 @@ function initLightbox() {
   function renderSlide(index) {
     currentIndex = (index + GALLERY_PHOTOS.length) % GALLERY_PHOTOS.length;
     const item = GALLERY_PHOTOS[currentIndex];
+    const resolvedUrl = new URL(item.src, window.location.href).href;
 
-    imgEl.src = item.src;
+    if (mediaWrap) mediaWrap.classList.add('is-loading');
+
+    imgEl.onload = () => {
+      if (mediaWrap) mediaWrap.classList.remove('is-loading');
+    };
+    imgEl.onerror = () => {
+      if (!imgEl.dataset.retried) {
+        imgEl.dataset.retried = '1';
+        imgEl.src = `${resolvedUrl}?t=${Date.now()}`;
+      } else if (mediaWrap) {
+        mediaWrap.classList.remove('is-loading');
+      }
+    };
+
+    delete imgEl.dataset.retried;
     imgEl.alt = item.title;
+    imgEl.src = resolvedUrl;
+    if (imgEl.complete && imgEl.naturalWidth > 0 && mediaWrap) {
+      mediaWrap.classList.remove('is-loading');
+    }
+
     tagEl.textContent = item.tag;
     titleEl.textContent = item.title;
     descEl.textContent = item.desc;
@@ -372,9 +393,9 @@ function initLightbox() {
   }
 
   function openLightbox(index) {
-    renderSlide(index);
     lightbox.hidden = false;
     document.body.style.overflow = 'hidden';
+    renderSlide(index);
   }
 
   function closeLightbox() {
