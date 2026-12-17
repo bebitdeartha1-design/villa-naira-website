@@ -349,6 +349,94 @@ button {
   gap: 0.75rem;
 }
 
+/* Language Switcher */
+.lang-switcher {
+  position: relative;
+}
+
+.lang-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.48rem 0.78rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(8px);
+  color: inherit;
+  white-space: nowrap;
+  transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.lang-btn:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.navbar.is-scrolled .lang-btn {
+  border-color: var(--border-subtle);
+  background: #fff;
+  color: var(--text-primary);
+}
+
+.navbar.is-scrolled .lang-btn:hover {
+  border-color: var(--accent-gold);
+}
+
+.lang-menu {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  right: 0;
+  min-width: 190px;
+  background: #fff;
+  color: var(--text-primary);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-elevated);
+  padding: 0.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  z-index: 150;
+}
+
+.lang-menu[hidden] {
+  display: none;
+}
+
+.lang-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 0.55rem 0.8rem;
+  border-radius: 10px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  text-align: left;
+  color: var(--text-primary);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.lang-option:hover {
+  background: var(--bg-sand);
+}
+
+.lang-option.is-active {
+  background: var(--bg-dark);
+  color: #fff;
+}
+
+.lang-option__code {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  opacity: 0.72;
+}
+
 .menu-toggle {
   display: none;
   flex-direction: column;
@@ -1723,7 +1811,7 @@ button {
 }
 
 .lightbox__media.is-loading::after {
-  content: 'Memuat foto...';
+  content: attr(data-loading-text);
   position: absolute;
   font-size: 0.85rem;
   color: rgba(255, 255, 255, 0.72);

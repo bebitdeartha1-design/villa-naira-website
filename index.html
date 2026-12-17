@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Villa Naira Bali — Private Tropical Sanctuary | Sibang Gede, Abiansemal</title>
-  <meta name="description" content="Website resmi Villa Naira di Sibang Gede, Abiansemal, Badung, Bali. Nikmati kolam renang privat, taman tropis luas, paviliun ruang keluarga terbuka, kamar tidur nyaman, dan bathtub estetik." />
+  <meta name="description" content="Official website of Villa Naira in Sibang Gede, Abiansemal, Badung, Bali. Private swimming pool, expansive tropical garden, open-air living pavilion, air-conditioned bedrooms, and freestanding Balinese bathtub." />
 
   <!-- Google Fonts: Cormorant Garamond & Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -17,7 +17,7 @@
   <!-- ================= NAVBAR ================= -->
   <header class="navbar" id="navbar">
     <div class="container navbar__inner">
-      <a href="#beranda" class="brand" aria-label="Beranda Villa Naira">
+      <a href="#beranda" class="brand" aria-label="Villa Naira Home">
         <span class="brand__mark" aria-hidden="true">
           <svg width="28" height="28" viewBox="0 0 32 32" fill="none">
             <path d="M16 3C11 9 7 13.5 7 19C7 24 11 28 16 28C21 28 25 24 25 19C25 13.5 21 9 16 3Z" stroke="currentColor" stroke-width="1.5"/>
@@ -30,18 +30,40 @@
         </span>
       </a>
 
-      <nav class="nav-links" id="navLinks" aria-label="Navigasi utama">
-        <a href="#tentang" class="nav-link">Tentang</a>
-        <a href="#galeri" class="nav-link">Galeri Foto</a>
-        <a href="#video-tur" class="nav-link">Video Tur</a>
-        <a href="#fasilitas" class="nav-link">Fasilitas</a>
-        <a href="#reservasi" class="nav-link">Lokasi &amp; Reservasi</a>
-        <a href="#reservasi" class="btn btn--gold btn--sm nav-cta-mobile">Cek Ketersediaan</a>
+      <nav class="nav-links" id="navLinks" aria-label="Primary navigation">
+        <a href="#tentang" class="nav-link" data-i18n="navAbout">About</a>
+        <a href="#galeri" class="nav-link" data-i18n="navGallery">Photo Gallery</a>
+        <a href="#video-tur" class="nav-link" data-i18n="navVideo">Video Tour</a>
+        <a href="#fasilitas" class="nav-link" data-i18n="navFacilities">Facilities</a>
+        <a href="#reservasi" class="nav-link" data-i18n="navReserve">Location &amp; Booking</a>
+        <a href="#reservasi" class="btn btn--gold btn--sm nav-cta-mobile" data-i18n="navBookMobile">Check Availability</a>
       </nav>
 
       <div class="navbar__actions">
-        <a href="#reservasi" class="btn btn--gold btn--sm">Pesan Sekarang</a>
-        <button class="menu-toggle" id="menuToggle" aria-label="Buka menu navigasi" aria-expanded="false">
+        <!-- Multi-Language Switcher -->
+        <div class="lang-switcher" id="langSwitcher">
+          <button
+            type="button"
+            class="lang-btn"
+            id="langBtn"
+            aria-haspopup="listbox"
+            aria-expanded="false"
+            aria-label="Select website language"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"/>
+              <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+            </svg>
+            <span id="langCurrentCode">EN</span>
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <div class="lang-menu" id="langMenu" role="listbox" aria-label="Choose language" hidden></div>
+        </div>
+
+        <a href="#reservasi" class="btn btn--gold btn--sm" data-i18n="navBookBtn">Book Now</a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Open navigation menu" aria-expanded="false">
           <span></span>
           <span></span>
           <span></span>
@@ -56,7 +78,7 @@
       <div class="hero__backdrop">
         <img
           src="assets/images/naira/pool-hero.jpg"
-          alt="Kolam renang privat dan dek kayu Villa Naira di Sibang Gede, Bali"
+          alt="Private swimming pool and timber deck at Villa Naira in Sibang Gede, Bali"
           class="hero__img is-active"
           id="heroMainImg"
         />
@@ -67,19 +89,19 @@
         <div class="hero__copy">
           <p class="eyebrow eyebrow--light">
             <span class="eyebrow__dot"></span>
-            Sibang Gede • Abiansemal • Bali
+            <span data-i18n="heroEyebrow">Sibang Gede • Abiansemal • Bali</span>
           </p>
           <h1 class="hero__title">
-            Villa Naira Bali<br />
-            <em>Nyaman, Luas &amp; Estetik</em>
+            <span data-i18n="heroTitle1">Villa Naira Bali</span><br />
+            <em data-i18n="heroTitleEm">Serene, Spacious &amp; Aesthetic</em>
           </h1>
-          <p class="hero__subtitle">
-            Villa tropis privat di lingkungan asri Abiansemal dengan <strong>kolam renang pribadi</strong>, <strong>halaman hijau luas</strong>, <strong>paviliun ruang keluarga terbuka</strong>, serta akses langsung dari kamar menuju tepi kolam.
+          <p class="hero__subtitle" data-i18n-html="heroSubtitle">
+            A private tropical sanctuary in peaceful Abiansemal featuring a <strong>private swimming pool</strong>, <strong>expansive green lawn</strong>, <strong>open-air living pavilion</strong>, and direct poolside bedroom access.
           </p>
 
           <div class="hero__cta-group">
             <a href="#galeri" class="btn btn--gold">
-              <span>Lihat Galeri Foto</span>
+              <span data-i18n="heroCtaGallery">Explore Photo Gallery</span>
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
                 <path d="M5 12h14M13 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
@@ -88,41 +110,41 @@
               <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
                 <path d="M8 5v14l11-7z"/>
               </svg>
-              <span>Tonton Video Tur</span>
+              <span data-i18n="heroCtaVideo">Watch Video Tour</span>
             </a>
           </div>
         </div>
 
         <!-- Quick Hero Photo Switcher -->
-        <div class="hero__switcher" aria-label="Pilih sudut foto Villa Naira">
-          <span class="hero__switcher-label">Pratinjau Foto Asli Villa Naira</span>
+        <div class="hero__switcher" aria-label="Select Villa Naira preview photo">
+          <span class="hero__switcher-label" data-i18n="heroSwitcherLabel">Preview Authentic Villa Angles</span>
           <div class="hero__thumbs">
             <button
               type="button"
               class="hero__thumb is-active"
               data-hero-src="assets/images/naira/pool-hero.jpg"
-              data-hero-alt="Kolam renang privat dengan dek kayu dan teras Villa Naira"
+              data-hero-alt="Private swimming pool with timber deck and terrace at Villa Naira"
             >
-              <img src="assets/images/naira/pool-hero.jpg" alt="Kolam Renang" />
-              <span>Kolam &amp; Dek</span>
+              <img src="assets/images/naira/pool-hero.jpg" alt="Pool and Deck" />
+              <span data-i18n="heroThumbPool">Pool &amp; Deck</span>
             </button>
             <button
               type="button"
               class="hero__thumb"
               data-hero-src="assets/images/naira/living-dining-pavilion.jpg"
-              data-hero-alt="Paviliun ruang keluarga dan ruang makan terbuka Villa Naira"
+              data-hero-alt="Open-air living and dining pavilion at Villa Naira"
             >
               <img src="assets/images/naira/living-dining-pavilion.jpg" alt="Living Pavilion" />
-              <span>Living Pavilion</span>
+              <span data-i18n="heroThumbLiving">Living Pavilion</span>
             </button>
             <button
               type="button"
               class="hero__thumb"
               data-hero-src="assets/images/naira/villa-exterior-lawn.jpg"
-              data-hero-alt="Eksterior bangunan dan halaman rumput hijau Villa Naira"
+              data-hero-alt="Exterior view and spacious green lawn at Villa Naira"
             >
-              <img src="assets/images/naira/villa-exterior-lawn.jpg" alt="Halaman Luas" />
-              <span>Taman &amp; Villa</span>
+              <img src="assets/images/naira/villa-exterior-lawn.jpg" alt="Garden and Villa" />
+              <span data-i18n="heroThumbGarden">Garden &amp; Villa</span>
             </button>
           </div>
         </div>
@@ -132,20 +154,20 @@
       <div class="hero__specs-bar">
         <div class="container hero__specs-grid">
           <div class="spec-item">
-            <span class="spec-item__value">Private Pool</span>
-            <span class="spec-item__label">Kolam Renang &amp; Timber Deck</span>
+            <span class="spec-item__value" data-i18n="spec1Val">Private Pool</span>
+            <span class="spec-item__label" data-i18n="spec1Lbl">Swimming Pool &amp; Timber Deck</span>
           </div>
           <div class="spec-item">
-            <span class="spec-item__value">Halaman Luas</span>
-            <span class="spec-item__label">Taman Tropis &amp; Stepping Stones</span>
+            <span class="spec-item__value" data-i18n="spec2Val">Spacious Lawn</span>
+            <span class="spec-item__label" data-i18n="spec2Lbl">Tropical Garden &amp; Stepping Stones</span>
           </div>
           <div class="spec-item">
-            <span class="spec-item__value">5.0 ★ Google</span>
-            <span class="spec-item__label">Bersih, Nyaman &amp; Estetik</span>
+            <span class="spec-item__value" data-i18n="spec3Val">5.0 ★ Google</span>
+            <span class="spec-item__label" data-i18n="spec3Lbl">Clean, Cozy &amp; Aesthetic</span>
           </div>
           <div class="spec-item">
-            <span class="spec-item__value">Buka 24 Jam</span>
-            <span class="spec-item__label">Check-in Fleksibel Sibang Gede</span>
+            <span class="spec-item__value" data-i18n="spec4Val">Open 24 Hours</span>
+            <span class="spec-item__label" data-i18n="spec4Lbl">Flexible Check-in in Sibang Gede</span>
           </div>
         </div>
       </div>
@@ -155,13 +177,13 @@
     <section class="section intro" id="tentang">
       <div class="container intro__grid">
         <div class="intro__text reveal">
-          <p class="eyebrow">Tentang Villa Naira</p>
+          <p class="eyebrow" data-i18n="introEyebrow">About Villa Naira</p>
           <h2 class="section-title">
-            Hunian Tropis Hangat dengan<br />
-            <em>Halaman Luas &amp; Penuh Privasi</em>
+            <span data-i18n="introTitle1">A Warm Tropical Retreat with</span><br />
+            <em data-i18n="introTitleEm">Expansive Grounds &amp; Total Privacy</em>
           </h2>
-          <p class="lead-text">
-            Terletak di kawasan tenang Sibang Gede, Abiansemal, Badung, Villa Naira memadukan arsitektur tropis modern dengan sentuhan ukiran batu Bali dan elemen kayu alami. Cocok untuk liburan keluarga, staycation bersama sahabat, maupun momen istirahat yang jauh dari keramaian.
+          <p class="lead-text" data-i18n="introLead">
+            Nestled in the tranquil village of Sibang Gede, Abiansemal, Badung, Villa Naira blends modern tropical architecture with traditional Balinese carved stone and warm natural timber. Ideal for family getaways, friends’ staycations, or peaceful retreats away from the crowds.
           </p>
 
           <div class="intro__pillars">
@@ -174,8 +196,8 @@
                 </svg>
               </div>
               <div>
-                <h3>Akses Langsung ke Kolam &amp; Taman</h3>
-                <p>Pintu kaca geser berbingkai kayu dari kamar tidur dan teras langsung terhubung ke dek kolam renang serta halaman hijau yang luas.</p>
+                <h3 data-i18n="pillar1Title">Direct Access to Pool &amp; Garden</h3>
+                <p data-i18n="pillar1Desc">Timber-framed sliding glass doors connect the bedrooms and shaded veranda directly to the poolside timber deck and lush green lawn.</p>
               </div>
             </div>
 
@@ -187,8 +209,8 @@
                 </svg>
               </div>
               <div>
-                <h3>Paviliun Terbuka &amp; Detail Estetik</h3>
-                <p>Ruang keluarga terbuka beratap kayu dengan lampu anyaman rotan, kipas angin plafon, hingga kamar mandi bathtub berukir khas Bali.</p>
+                <h3 data-i18n="pillar2Title">Open-Air Pavilion &amp; Craftsmanship</h3>
+                <p data-i18n="pillar2Desc">An airy timber-ceiling living pavilion with woven rattan pendants, ceiling fan, and an artistic bathroom featuring Balinese stone relief.</p>
               </div>
             </div>
           </div>
@@ -199,14 +221,14 @@
             type="button"
             class="visual-card visual-card--primary lightbox-trigger"
             data-index="1"
-            aria-label="Perbesar foto Open-Air Living, Dining, dan Kitchen Bar Villa Naira"
+            aria-label="Enlarge Open-Air Living, Dining, and Kitchen Bar photo"
           >
-            <img src="assets/images/naira/living-kitchen-bar.jpg" alt="Open-Air Living, Dining, dan Kitchen Bar Villa Naira" loading="lazy" />
+            <img src="assets/images/naira/living-kitchen-bar.jpg" alt="Open-Air Living, Dining, and Kitchen Bar at Villa Naira" loading="lazy" />
             <span class="photo-zoom-badge">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
                 <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
-              Perbesar Foto
+              <span data-i18n="zoomBadge">Enlarge Photo</span>
             </span>
           </button>
 
@@ -214,16 +236,16 @@
             type="button"
             class="visual-card visual-card--secondary lightbox-trigger"
             data-index="6"
-            aria-label="Perbesar foto Kamar Mandi Bathtub Ukiran Bali Villa Naira"
+            aria-label="Enlarge Freestanding Bathtub and Balinese Carving photo"
           >
-            <img src="assets/images/naira/bathroom-laundry.jpg" alt="Kamar Mandi Bathtub Oval dan Ukiran Batu Bali Villa Naira" loading="lazy" />
+            <img src="assets/images/naira/bathroom-laundry.jpg" alt="Freestanding Oval Bathtub and Balinese Stone Carving at Villa Naira" loading="lazy" />
           </button>
 
           <div class="floating-rating-card">
             <span class="floating-rating-card__score">5.0</span>
             <div>
-              <span class="floating-rating-card__stars" aria-label="Rating 5 bintang di Google Maps">★★★★★</span>
-              <span class="floating-rating-card__label">Google Maps Review</span>
+              <span class="floating-rating-card__stars" aria-label="5-star rating on Google Maps">★★★★★</span>
+              <span class="floating-rating-card__label" data-i18n="ratingLabel">Google Maps Review</span>
             </div>
           </div>
         </div>
@@ -235,153 +257,153 @@
       <div class="container">
         <div class="section-header section-header--split reveal">
           <div>
-            <p class="eyebrow">Galeri Foto Asli Villa Naira</p>
+            <p class="eyebrow" data-i18n="galEyebrow">Authentic Photo Gallery</p>
             <h2 class="section-title">
-              Potret Nyata Setiap Sudut<br />
-              <em>yang Siap Menyambut Anda</em>
+              <span data-i18n="galTitle1">Real Views of Every Corner</span><br />
+              <em data-i18n="galTitleEm">Ready to Welcome You</em>
             </h2>
           </div>
           <div class="gallery-header-right">
-            <p class="section-desc">
-              Foto-foto asli yang diunggah di Google Maps Villa Naira. Pilih kategori atau klik foto untuk melihat tampilan layar penuh.
+            <p class="section-desc" data-i18n="galDesc">
+              Authentic photographs of Villa Naira. Choose a category or click any photo to view it in full-screen high resolution.
             </p>
-            <div class="filter-pills" role="tablist" aria-label="Filter galeri foto Villa Naira">
-              <button type="button" class="filter-pill is-active" data-filter="all" role="tab" aria-selected="true">Semua Foto (10)</button>
-              <button type="button" class="filter-pill" data-filter="pool" role="tab" aria-selected="false">Kolam &amp; Teras</button>
-              <button type="button" class="filter-pill" data-filter="living" role="tab" aria-selected="false">Living &amp; Dapur</button>
-              <button type="button" class="filter-pill" data-filter="suite" role="tab" aria-selected="false">Kamar &amp; Bath</button>
-              <button type="button" class="filter-pill" data-filter="garden" role="tab" aria-selected="false">Taman &amp; Eksterior</button>
+            <div class="filter-pills" role="tablist" aria-label="Filter Villa Naira photo gallery">
+              <button type="button" class="filter-pill is-active" data-filter="all" role="tab" aria-selected="true" data-i18n="filterAll">All Photos (10)</button>
+              <button type="button" class="filter-pill" data-filter="pool" role="tab" aria-selected="false" data-i18n="filterPool">Pool &amp; Terrace</button>
+              <button type="button" class="filter-pill" data-filter="living" role="tab" aria-selected="false" data-i18n="filterLiving">Living &amp; Kitchen</button>
+              <button type="button" class="filter-pill" data-filter="suite" role="tab" aria-selected="false" data-i18n="filterSuite">Bedrooms &amp; Bath</button>
+              <button type="button" class="filter-pill" data-filter="garden" role="tab" aria-selected="false" data-i18n="filterGarden">Garden &amp; Exterior</button>
             </div>
           </div>
         </div>
 
         <div class="bento-gallery" id="bentoGallery">
-          <!-- Item 0: Featured Large (8 cols x 2 rows) -->
-          <article class="gallery-card gallery-card--featured reveal" data-category="pool">
+          <!-- Item 0 -->
+          <article class="gallery-card gallery-card--featured reveal" data-category="pool" data-gallery-idx="0">
             <button type="button" class="gallery-card__btn lightbox-trigger" data-index="0">
-              <img src="assets/images/naira/pool-hero.jpg" alt="Kolam renang pribadi dan dek kayu gelap Villa Naira" loading="lazy" />
+              <img src="assets/images/naira/pool-hero.jpg" alt="Private Pool & Timber Deck" loading="lazy" />
               <div class="gallery-card__overlay">
-                <span class="gallery-card__tag">Kolam &amp; Teras</span>
+                <span class="gallery-card__tag">Pool &amp; Terrace</span>
                 <h3>Private Pool &amp; Timber Deck</h3>
-                <p>Kolam renang jernih bertepi batu alam dengan anak tangga masuk, dek kayu gelap, dan teras santai menghadap taman.</p>
-                <span class="gallery-card__cta">Perbesar Foto &rarr;</span>
+                <p>Crystal-clear natural stone-edged pool with submerged entry steps, dark timber deck, terrace chairs, and lush garden.</p>
+                <span class="gallery-card__cta" data-i18n="zoomCta">Enlarge Photo &rarr;</span>
               </div>
             </button>
           </article>
 
-          <!-- Item 1: Living, Dining & Kitchen Bar (4 cols x 1 row) -->
-          <article class="gallery-card reveal" data-category="living pool">
+          <!-- Item 1 -->
+          <article class="gallery-card reveal" data-category="living pool" data-gallery-idx="1">
             <button type="button" class="gallery-card__btn lightbox-trigger" data-index="1">
-              <img src="assets/images/naira/living-kitchen-bar.jpg" alt="Ruang Keluarga, Ruang Makan, dan Kitchen Bar Terbuka menghadap Kolam" loading="lazy" />
+              <img src="assets/images/naira/living-kitchen-bar.jpg" alt="Living, Dining & Kitchen Bar" loading="lazy" />
               <div class="gallery-card__overlay">
-                <span class="gallery-card__tag">Living &amp; Dapur</span>
+                <span class="gallery-card__tag">Living &amp; Kitchen</span>
                 <h3>Living, Dining &amp; Kitchen Bar</h3>
-                <p>Sofa L-shape, meja makan kayu, kulkas, serta minibar dapur lengkap tepat di tepi kolam renang.</p>
-                <span class="gallery-card__cta">Perbesar Foto &rarr;</span>
+                <p>Open-air living area with L-shaped sofa, wooden dining table, refrigerator, stove &amp; kitchen bar beside the pool.</p>
+                <span class="gallery-card__cta" data-i18n="zoomCta">Enlarge Photo &rarr;</span>
               </div>
             </button>
           </article>
 
-          <!-- Item 2: Master Bedroom Front (4 cols x 1 row) -->
-          <article class="gallery-card reveal" data-category="suite">
+          <!-- Item 2 -->
+          <article class="gallery-card reveal" data-category="suite" data-gallery-idx="2">
             <button type="button" class="gallery-card__btn lightbox-trigger" data-index="2">
-              <img src="assets/images/naira/master-bedroom-front.jpg" alt="Kamar Tidur Utama King Bed dengan Pencahayaan Hangat dan AC" loading="lazy" />
+              <img src="assets/images/naira/master-bedroom-front.jpg" alt="Master Bedroom King Suite" loading="lazy" />
               <div class="gallery-card__overlay">
-                <span class="gallery-card__tag">Kamar Tidur Utama</span>
+                <span class="gallery-card__tag">Master Bedroom</span>
                 <h3>Master Bedroom King Suite</h3>
-                <p>Ranjang kayu King-size dengan lampu gantung rotan, cermin lengkung, lemari ukir, dan plafon cahaya hangat.</p>
-                <span class="gallery-card__cta">Perbesar Foto &rarr;</span>
+                <p>Air-conditioned master bedroom with wooden king bed, woven pendant bedside lamps, arched mirror, and carved wardrobe.</p>
+                <span class="gallery-card__cta" data-i18n="zoomCta">Enlarge Photo &rarr;</span>
               </div>
             </button>
           </article>
 
-          <!-- Item 3: Living & Dining Pavilion (4 cols x 1 row) -->
-          <article class="gallery-card reveal" data-category="living">
+          <!-- Item 3 -->
+          <article class="gallery-card reveal" data-category="living" data-gallery-idx="3">
             <button type="button" class="gallery-card__btn lightbox-trigger" data-index="3">
-              <img src="assets/images/naira/living-dining-pavilion.jpg" alt="Paviliun Ruang Keluarga, Ruang Makan, TV, dan Dapur Terbuka" loading="lazy" />
+              <img src="assets/images/naira/living-dining-pavilion.jpg" alt="Open-Air Living & Dining Pavilion" loading="lazy" />
               <div class="gallery-card__overlay">
-                <span class="gallery-card__tag">Living &amp; Dapur</span>
+                <span class="gallery-card__tag">Living &amp; Kitchen</span>
                 <h3>Open-Air Living &amp; Dining</h3>
-                <p>Paviliun terbuka dengan lampu anyaman, kipas plafon, meja makan kayu, sofa nyaman, dan TV.</p>
-                <span class="gallery-card__cta">Perbesar Foto &rarr;</span>
+                <p>Timber-ceiling pavilion with woven rattan pendants, ceiling fan, wooden dining set, sofa, TV, and kitchen area.</p>
+                <span class="gallery-card__cta" data-i18n="zoomCta">Enlarge Photo &rarr;</span>
               </div>
             </button>
           </article>
 
-          <!-- Item 4: Twin Bedroom (4 cols x 1 row) -->
-          <article class="gallery-card reveal" data-category="suite">
+          <!-- Item 4 -->
+          <article class="gallery-card reveal" data-category="suite" data-gallery-idx="4">
             <button type="button" class="gallery-card__btn lightbox-trigger" data-index="4">
-              <img src="assets/images/naira/twin-bedroom.jpg" alt="Kamar Tidur Twin dengan Pintu Geser ke Kolam" loading="lazy" />
+              <img src="assets/images/naira/twin-bedroom.jpg" alt="Twin Bedroom Pool Access" loading="lazy" />
               <div class="gallery-card__overlay">
-                <span class="gallery-card__tag">Kamar Tidur</span>
+                <span class="gallery-card__tag">Bedrooms</span>
                 <h3>Twin Bedroom Pool Access</h3>
-                <p>Dua ranjang kayu nyaman dengan pencahayaan plafon hangat dan pintu kaca geser langsung ke area kolam.</p>
-                <span class="gallery-card__cta">Perbesar Foto &rarr;</span>
+                <p>Cozy twin bedroom with warm cove ceiling lights, rattan wall sconces, and sliding glass doors opening to the pool.</p>
+                <span class="gallery-card__cta" data-i18n="zoomCta">Enlarge Photo &rarr;</span>
               </div>
             </button>
           </article>
 
-          <!-- Item 5: Master Bedroom Angle (4 cols x 1 row) -->
-          <article class="gallery-card reveal" data-category="suite">
+          <!-- Item 5 -->
+          <article class="gallery-card reveal" data-category="suite" data-gallery-idx="5">
             <button type="button" class="gallery-card__btn lightbox-trigger" data-index="5">
-              <img src="assets/images/naira/master-bedroom-angle.jpg" alt="Sudut Interior Master Bedroom dengan Cermin dan Tangga Handuk Kayu" loading="lazy" />
+              <img src="assets/images/naira/master-bedroom-angle.jpg" alt="Master Suite Interior & Decor" loading="lazy" />
               <div class="gallery-card__overlay">
-                <span class="gallery-card__tag">Detail Kamar Utama</span>
+                <span class="gallery-card__tag">Master Suite Detail</span>
                 <h3>Master Suite Interior &amp; Decor</h3>
-                <p>Sentuhan dekorasi dinding anyaman, nakas kayu jati, cermin lantai lengkung, dan tangga handuk estetik.</p>
-                <span class="gallery-card__cta">Perbesar Foto &rarr;</span>
+                <p>Side-angle view of the master bedroom featuring teak nightstands, woven wall medallions, floor mirror, and towel ladder.</p>
+                <span class="gallery-card__cta" data-i18n="zoomCta">Enlarge Photo &rarr;</span>
               </div>
             </button>
           </article>
 
-          <!-- Item 6: Bathroom & Laundry (3 cols x 1 row) -->
-          <article class="gallery-card gallery-card--quarter reveal" data-category="suite">
+          <!-- Item 6 -->
+          <article class="gallery-card gallery-card--quarter reveal" data-category="suite" data-gallery-idx="6">
             <button type="button" class="gallery-card__btn lightbox-trigger" data-index="6">
-              <img src="assets/images/naira/bathroom-laundry.jpg" alt="Kamar Mandi Bathtub Oval dengan Ukiran Batu Bali" loading="lazy" />
+              <img src="assets/images/naira/bathroom-laundry.jpg" alt="Bathtub & Balinese Stone Carving" loading="lazy" />
               <div class="gallery-card__overlay">
-                <span class="gallery-card__tag">Kamar Mandi &amp; Laundry</span>
-                <h3>Bathtub &amp; Ukiran Batu Bali</h3>
-                <p>Bathtub oval freestanding, dinding relief Bali, dan akses ruang mesin cuci.</p>
-                <span class="gallery-card__cta">Perbesar Foto &rarr;</span>
+                <span class="gallery-card__tag">Bath &amp; Laundry</span>
+                <h3>Bathtub &amp; Balinese Stone Carving</h3>
+                <p>Aesthetic bathroom with freestanding oval bathtub, carved Balinese floral relief wall, and laundry nook with washing machine.</p>
+                <span class="gallery-card__cta" data-i18n="zoomCta">Enlarge Photo &rarr;</span>
               </div>
             </button>
           </article>
 
-          <!-- Item 7: Bathroom Shower & Skylight (3 cols x 1 row) -->
-          <article class="gallery-card gallery-card--quarter reveal" data-category="suite">
+          <!-- Item 7 -->
+          <article class="gallery-card gallery-card--quarter reveal" data-category="suite" data-gallery-idx="7">
             <button type="button" class="gallery-card__btn lightbox-trigger" data-index="7">
-              <img src="assets/images/naira/bathroom-skylight.jpg" alt="Kamar Mandi Shower dengan Skylight Alami dan Wastafel Terrazzo" loading="lazy" />
+              <img src="assets/images/naira/bathroom-skylight.jpg" alt="Shower, Vanity & Skylight" loading="lazy" />
               <div class="gallery-card__overlay">
-                <span class="gallery-card__tag">Kamar Mandi</span>
+                <span class="gallery-card__tag">Bathroom</span>
                 <h3>Shower, Vanity &amp; Skylight</h3>
-                <p>Wastafel batu terrazzo, cermin kayu rustik, water heater, dan atap skylight alami.</p>
-                <span class="gallery-card__cta">Perbesar Foto &rarr;</span>
+                <p>Bright shower bathroom featuring a terrazzo-top vanity, rustic wood-framed mirror, water heater, and natural skylight.</p>
+                <span class="gallery-card__cta" data-i18n="zoomCta">Enlarge Photo &rarr;</span>
               </div>
             </button>
           </article>
 
-          <!-- Item 8: Tropical Garden (3 cols x 1 row) -->
-          <article class="gallery-card gallery-card--quarter reveal" data-category="garden">
+          <!-- Item 8 -->
+          <article class="gallery-card gallery-card--quarter reveal" data-category="garden" data-gallery-idx="8">
             <button type="button" class="gallery-card__btn lightbox-trigger" data-index="8">
-              <img src="assets/images/naira/tropical-garden.jpg" alt="Halaman Taman Tropis Luas dengan Stepping Stones" loading="lazy" />
+              <img src="assets/images/naira/tropical-garden.jpg" alt="Tropical Garden & Stepping Stones" loading="lazy" />
               <div class="gallery-card__overlay">
-                <span class="gallery-card__tag">Halaman Luas</span>
-                <h3>Taman Tropis &amp; Stepping Stones</h3>
-                <p>Hamparan rumput hijau luas dengan batu pijakan melingkar dan tanaman tropis.</p>
-                <span class="gallery-card__cta">Perbesar Foto &rarr;</span>
+                <span class="gallery-card__tag">Spacious Grounds</span>
+                <h3>Tropical Garden &amp; Stepping Stones</h3>
+                <p>Expansive green lawn with circular stepping stones, frangipani tree, palms, and vibrant bougainvillea.</p>
+                <span class="gallery-card__cta" data-i18n="zoomCta">Enlarge Photo &rarr;</span>
               </div>
             </button>
           </article>
 
-          <!-- Item 9: Villa Exterior & Lawn (3 cols x 1 row) -->
-          <article class="gallery-card gallery-card--quarter gallery-card--tablet-wide reveal" data-category="garden pool">
+          <!-- Item 9 -->
+          <article class="gallery-card gallery-card--quarter gallery-card--tablet-wide reveal" data-category="garden pool" data-gallery-idx="9">
             <button type="button" class="gallery-card__btn lightbox-trigger" data-index="9">
-              <img src="assets/images/naira/villa-exterior-lawn.jpg" alt="Tampak Samping Eksterior Villa Naira dan Halaman" loading="lazy" />
+              <img src="assets/images/naira/villa-exterior-lawn.jpg" alt="Covered Terrace & Side Lawn" loading="lazy" />
               <div class="gallery-card__overlay">
-                <span class="gallery-card__tag">Eksterior Villa</span>
-                <h3>Teras Santai &amp; Taman Samping</h3>
-                <p>Arsitektur villa dengan aksen kisi kayu, teras kursi kayu, taman, dan kolam renang.</p>
-                <span class="gallery-card__cta">Perbesar Foto &rarr;</span>
+                <span class="gallery-card__tag">Villa Exterior</span>
+                <h3>Covered Terrace &amp; Side Lawn</h3>
+                <p>Clean tropical exterior with vertical timber slat accents, shaded terrace chairs, garden path, and swimming pool.</p>
+                <span class="gallery-card__cta" data-i18n="zoomCta">Enlarge Photo &rarr;</span>
               </div>
             </button>
           </article>
@@ -393,13 +415,13 @@
     <section class="section section--dark video-section" id="video-tur">
       <div class="container">
         <div class="section-header section-header--center reveal">
-          <p class="eyebrow eyebrow--light">Video Tur Resmi</p>
+          <p class="eyebrow eyebrow--light" data-i18n="vidEyebrow">Official Video Tour</p>
           <h2 class="section-title section-title--light">
-            Rasakan Suasana Villa Naira<br />
-            <em>Secara Langsung</em>
+            <span data-i18n="vidTitle1">Experience Villa Naira</span><br />
+            <em data-i18n="vidTitleEm">In Motion</em>
           </h2>
-          <p class="section-desc section-desc--light">
-            Tonton 4 video asli yang diunggah dari Villa Naira — mulai dari sambutan pintu masuk, tur kamar tidur utama, teras kolam renang, hingga detail interior yang estetik.
+          <p class="section-desc section-desc--light" data-i18n="vidDesc">
+            Watch 4 authentic walkthrough videos from Villa Naira — from the garden entrance and master bedroom tour to the poolside terrace and interior details.
           </p>
         </div>
 
@@ -413,25 +435,25 @@
                 preload="metadata"
                 src="assets/videos/master-bedroom-tour.mp4"
               >
-                Browser Anda tidak mendukung pemutar video HTML5.
+                Your browser does not support HTML5 video playback.
               </video>
             </div>
             <div class="video-stage__caption">
               <div>
                 <span class="video-stage__badge" id="videoActiveBadge">Video 01 • 0:29</span>
-                <h3 id="videoActiveTitle">Tur Kamar Tidur Utama (Master Bedroom)</h3>
-                <p id="videoActiveDesc">Suasana kamar tidur utama dengan rangka tempat tidur kayu, lampu gantung rotan, pencahayaan plafon hangat, cermin lengkung, dan lemari kayu ukir.</p>
+                <h3 id="videoActiveTitle">Master Bedroom Tour</h3>
+                <p id="videoActiveDesc">Walkthrough of the master suite featuring a handcrafted wooden bed, hanging rattan lamps, warm cove lighting, arched mirror, and carved wood wardrobe.</p>
               </div>
             </div>
           </div>
 
-          <div class="video-playlist" role="tablist" aria-label="Pilih video tur Villa Naira">
+          <div class="video-playlist" role="tablist" aria-label="Select Villa Naira video tour">
             <button type="button" class="video-item is-active" data-video-key="master" role="tab" aria-selected="true">
               <span class="video-item__num">01</span>
               <div class="video-item__meta">
                 <span class="video-item__format">Landscape • 0:29</span>
-                <h4>Tur Kamar Tidur Utama</h4>
-                <p>Detail ranjang kayu, lampu gantung anyaman &amp; cermin lantai estetik.</p>
+                <h4>Master Bedroom Tour</h4>
+                <p>Wooden bed frame, woven bedside lamps &amp; arched floor mirror.</p>
               </div>
               <span class="video-item__play" aria-hidden="true">▶</span>
             </button>
@@ -440,8 +462,8 @@
               <span class="video-item__num">02</span>
               <div class="video-item__meta">
                 <span class="video-item__format">Landscape • 0:09</span>
-                <h4>Pintu Masuk &amp; Teras Utama</h4>
-                <p>Sambutan pohon kamboja menuju pintu kaca geser lebar &amp; area teras.</p>
+                <h4>Garden Entrance &amp; Terrace</h4>
+                <p>Frangipani garden approach toward wide glass doors &amp; main terrace.</p>
               </div>
               <span class="video-item__play" aria-hidden="true">▶</span>
             </button>
@@ -449,9 +471,9 @@
             <button type="button" class="video-item" data-video-key="terrace" role="tab" aria-selected="false">
               <span class="video-item__num">03</span>
               <div class="video-item__meta">
-                <span class="video-item__format">Reels Vertikal • 0:29</span>
-                <h4>Teras Santai &amp; Tepi Kolam</h4>
-                <p>Kursi santai kayu di teras terhubung langsung ke tepi kolam renang.</p>
+                <span class="video-item__format">Vertical Reel • 0:29</span>
+                <h4>Poolside Lounge Terrace</h4>
+                <p>Slatted wooden terrace chairs overlooking the private swimming pool.</p>
               </div>
               <span class="video-item__play" aria-hidden="true">▶</span>
             </button>
@@ -459,9 +481,9 @@
             <button type="button" class="video-item" data-video-key="detail" role="tab" aria-selected="false">
               <span class="video-item__num">04</span>
               <div class="video-item__meta">
-                <span class="video-item__format">Reels Vertikal • 0:19</span>
-                <h4>Detail Sudut Interior Estetik</h4>
-                <p>Sentuhan dekorasi tangga handuk kayu, vas kering &amp; kabinet rustik.</p>
+                <span class="video-item__format">Vertical Reel • 0:19</span>
+                <h4>Aesthetic Interior Details</h4>
+                <p>Wooden towel ladder, dried botanical vase &amp; rustic cabinet accents.</p>
               </div>
               <span class="video-item__play" aria-hidden="true">▶</span>
             </button>
@@ -474,48 +496,48 @@
     <section class="section facilities-section" id="fasilitas">
       <div class="container">
         <div class="section-header reveal">
-          <p class="eyebrow">Fasilitas Villa Naira</p>
+          <p class="eyebrow" data-i18n="facEyebrow">Villa Naira Facilities</p>
           <h2 class="section-title">
-            Lengkap &amp; Nyaman untuk<br />
-            <em>Liburan Tanpa Repot</em>
+            <span data-i18n="facTitle1">Thoughtfully Equipped for</span><br />
+            <em data-i18n="facTitleEm">an Effortless Stay</em>
           </h2>
-          <p class="section-desc">
-            Seluruh area villa, kolam renang, dapur, hingga fasilitas laundry tersedia untuk menunjang kenyamanan menginap Anda.
+          <p class="section-desc" data-i18n="facDesc">
+            The entire villa, private pool, kitchen bar, and laundry area are exclusively yours throughout your stay.
           </p>
         </div>
 
         <!-- Interactive Spotlight Switcher -->
         <div class="facility-spotlight reveal">
-          <div class="facility-tabs" role="tablist" aria-label="Pilih fasilitas Villa Naira">
+          <div class="facility-tabs" role="tablist" aria-label="Select Villa Naira facility">
             <button type="button" class="facility-tab is-active" data-facility="pool" role="tab" aria-selected="true">
               <span class="facility-tab__num">01</span>
               <div class="facility-tab__info">
-                <h3>Private Pool &amp; Sun Deck Kayu</h3>
-                <p>Kolam renang privat lengkap dengan anak tangga masuk dan dek kayu di tepi kolam.</p>
+                <h3>Private Pool &amp; Timber Sun Deck</h3>
+                <p>Private swimming pool with submerged steps and dark timber poolside deck.</p>
               </div>
             </button>
 
             <button type="button" class="facility-tab" data-facility="living" role="tab" aria-selected="false">
               <span class="facility-tab__num">02</span>
               <div class="facility-tab__info">
-                <h3>Open-Air Living, Dining &amp; Dapur</h3>
-                <p>Paviliun ruang kumpul terbuka dengan meja makan kayu, sofa, TV, dan area dapur.</p>
+                <h3>Open-Air Living, Dining &amp; Kitchen</h3>
+                <p>Breezy open pavilion with wooden dining table, L-sofa, TV, and full kitchen bar.</p>
               </div>
             </button>
 
             <button type="button" class="facility-tab" data-facility="bedroom" role="tab" aria-selected="false">
               <span class="facility-tab__num">03</span>
               <div class="facility-tab__info">
-                <h3>Kamar Tidur Akses Kolam</h3>
-                <p>Pilihan kamar Double/King dan Twin Bed dengan pintu kaca geser menghadap kolam.</p>
+                <h3>Pool-Access Bedrooms</h3>
+                <p>King Master and Twin bedrooms with AC and sliding glass doors facing the pool.</p>
               </div>
             </button>
 
             <button type="button" class="facility-tab" data-facility="bath" role="tab" aria-selected="false">
               <span class="facility-tab__num">04</span>
               <div class="facility-tab__info">
-                <h3>Bathtub Ukiran Bali &amp; Mesin Cuci</h3>
-                <p>Kamar mandi luas dengan freestanding bathtub artistik serta area laundry pribadi.</p>
+                <h3>Balinese Bathtub &amp; Washing Machine</h3>
+                <p>Freestanding oval bathtub with Balinese relief wall plus private laundry area.</p>
               </div>
             </button>
           </div>
@@ -524,26 +546,26 @@
             <div class="facility-preview__media">
               <img
                 src="assets/images/naira/pool-hero.jpg"
-                alt="Kolam renang privat dan dek kayu Villa Naira"
+                alt="Private Pool and Timber Sun Deck at Villa Naira"
                 id="facilityPreviewImg"
               />
-              <button type="button" class="facility-preview__zoom lightbox-trigger" id="facilityZoomBtn" data-index="0" aria-label="Perbesar foto fasilitas">
+              <button type="button" class="facility-preview__zoom lightbox-trigger" id="facilityZoomBtn" data-index="0" aria-label="Enlarge facility photo">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
                   <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" stroke-linecap="round" stroke-linejoin="round"/>
                 </svg>
               </button>
             </div>
             <div class="facility-preview__body">
-              <span class="facility-preview__badge" id="facilityBadge">Fasilitas Utama</span>
-              <h3 id="facilityTitle">Private Pool &amp; Sun Deck Kayu</h3>
+              <span class="facility-preview__badge" id="facilityBadge">Signature Facility</span>
+              <h3 id="facilityTitle">Private Pool &amp; Timber Sun Deck</h3>
               <p id="facilityDesc">
-                Kolam renang pribadi yang bersih dan menyegarkan di tengah halaman villa, lengkap dengan anak tangga masuk yang nyaman serta dek kayu gelap dan teras beratap dengan kursi santai.
+                A refreshing, spotless private swimming pool in the heart of the garden, complete with convenient submerged entry steps, dark timber deck, and a shaded terrace with lounge chairs.
               </p>
               <ul class="facility-specs" id="facilitySpecs">
-                <li>Kolam renang privat bertepi batu alam</li>
-                <li>Dek kayu &amp; kursi santai teras tepi kolam</li>
-                <li>Terhubung langsung ke halaman rumput luas</li>
-                <li>Akses mudah dari kamar tidur utama &amp; twin</li>
+                <li>Natural stone-edged private swimming pool</li>
+                <li>Timber deck &amp; shaded poolside terrace seating</li>
+                <li>Directly connected to the spacious green lawn</li>
+                <li>Easy access from both Master and Twin bedrooms</li>
               </ul>
             </div>
           </div>
@@ -559,8 +581,8 @@
                 <path d="M6 12V6a3 3 0 0 1 6 0v6" stroke-linecap="round"/>
               </svg>
             </div>
-            <h4>Kolam Renang Privat</h4>
-            <p>Bersih, terawat, dan eksklusif hanya untuk tamu yang menginap di Villa Naira.</p>
+            <h4 data-i18n="am1Title">Private Swimming Pool</h4>
+            <p data-i18n="am1Desc">Clean, well-maintained, and exclusively reserved for Villa Naira guests.</p>
           </div>
 
           <div class="amenity-card">
@@ -569,8 +591,8 @@
                 <path d="M12 22v-9M12 13c-3-4-7-4-9-1 2 3 6 3 9 1zM12 13c3-4 7-4 9-1-2 3-6 3-9 1z" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
             </div>
-            <h4>Halaman Tropis Luas</h4>
-            <p>Area rumput hijau asri dengan stepping stones, kamboja, dan bougainvillea yang fotogenik.</p>
+            <h4 data-i18n="am2Title">Expansive Tropical Lawn</h4>
+            <p data-i18n="am2Desc">Lush green garden with stepping stones, frangipani trees, and bougainvillea.</p>
           </div>
 
           <div class="amenity-card">
@@ -580,8 +602,8 @@
                 <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18" stroke-linecap="round"/>
               </svg>
             </div>
-            <h4>Dapur &amp; Ruang Makan</h4>
-            <p>Meja makan kayu luas, kitchen area, dan ruang keluarga terbuka menghadap kolam.</p>
+            <h4 data-i18n="am3Title">Kitchen Bar &amp; Dining</h4>
+            <p data-i18n="am3Desc">Solid wood dining table, full kitchen bar, refrigerator, and open-air lounge.</p>
           </div>
 
           <div class="amenity-card">
@@ -591,8 +613,8 @@
                 <path d="M8 21h8M12 18v3" stroke-linecap="round"/>
               </svg>
             </div>
-            <h4>TV &amp; Kipas Plafon</h4>
-            <p>Dilengkapi televisi di ruang keluarga terbuka, kipas angin plafon, dan tirai bambu peneduh.</p>
+            <h4 data-i18n="am4Title">TV &amp; Ceiling Fan</h4>
+            <p data-i18n="am4Desc">Equipped with a flat-screen TV in the open living pavilion, ceiling fan, and bamboo blinds.</p>
           </div>
 
           <div class="amenity-card">
@@ -603,8 +625,8 @@
                 <path d="M8 7h2M15 7h1" stroke-linecap="round"/>
               </svg>
             </div>
-            <h4>Bathtub &amp; Mesin Cuci</h4>
-            <p>Bathtub oval nyaman dengan ukiran Bali serta area laundry bermesin cuci front-loading.</p>
+            <h4 data-i18n="am5Title">Bathtub &amp; Washing Machine</h4>
+            <p data-i18n="am5Desc">Freestanding oval bathtub with Balinese carving plus a private laundry nook.</p>
           </div>
 
           <div class="amenity-card">
@@ -614,8 +636,8 @@
                 <path d="M12 7v5l3 2" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
             </div>
-            <h4>Operasional 24 Jam</h4>
-            <p>Akses dan layanan koordinasi check-in fleksibel setiap hari di Sibang Gede, Bali.</p>
+            <h4 data-i18n="am6Title">Open 24 Hours</h4>
+            <p data-i18n="am6Desc">Flexible arrival coordination every day in peaceful Sibang Gede, Bali.</p>
           </div>
         </div>
       </div>
@@ -625,30 +647,31 @@
     <section class="section reviews-section" id="pengalaman">
       <div class="container">
         <div class="section-header section-header--center reveal">
-          <p class="eyebrow">Ulasan Tamu Google Maps</p>
+          <p class="eyebrow" data-i18n="revEyebrow">Google Maps Guest Review</p>
           <h2 class="section-title">
-            Dipercaya &amp; Disukai Tamu<br />
-            <em>Rating Sempurna 5.0 ★</em>
+            <span data-i18n="revTitle1">Loved by Guests with a</span><br />
+            <em data-i18n="revTitleEm">Perfect 5.0 ★ Rating</em>
           </h2>
         </div>
 
         <div class="review-featured-card reveal">
-          <div class="review-featured-card__stars" aria-label="Rating 5.0 dari 5 bintang">★★★★★ <span>5.0 / 5.0</span></div>
-          <blockquote class="review-featured-card__quote">
-            “Villa yang sangat nyaman untuk ditempati, halaman luas, estetik, dan bersih 😍”
+          <div class="review-featured-card__stars" aria-label="5.0 out of 5 stars">★★★★★ <span>5.0 / 5.0</span></div>
+          <blockquote class="review-featured-card__quote" data-i18n="revQuote">
+            “A very comfortable villa to stay in — spacious grounds, aesthetic design, and spotless 😍”
           </blockquote>
           <div class="review-featured-card__footer">
             <div>
               <strong>Riska Putri Ulandari</strong>
-              <span>Ulasan Terverifikasi di Google Maps • Villa Naira</span>
+              <span data-i18n="revSub">Verified Google Maps Review • Villa Naira</span>
             </div>
             <a
               href="https://www.google.com/maps/place/Villa+Naira/@-8.5696173,115.2119944,17z"
               target="_blank"
               rel="noopener noreferrer"
               class="btn btn--outline btn--sm"
+              data-i18n="revMapsBtn"
             >
-              Lihat di Google Maps &rarr;
+              View on Google Maps &rarr;
             </a>
           </div>
         </div>
@@ -661,19 +684,19 @@
     <section class="section section--sand booking-section" id="reservasi">
       <div class="container booking-grid">
         <div class="booking-info reveal">
-          <p class="eyebrow">Lokasi &amp; Kontak Resmi</p>
+          <p class="eyebrow" data-i18n="resEyebrow">Location &amp; Direct Contact</p>
           <h2 class="section-title">
-            Kunjungi &amp; Pesan Langsung<br />
-            <em>Villa Naira Bali</em>
+            <span data-i18n="resTitle1">Visit &amp; Book Directly</span><br />
+            <em data-i18n="resTitleEm">Villa Naira Bali</em>
           </h2>
-          <p class="lead-text">
-            Hubungi tim pengelola Villa Naira secara langsung melalui WhatsApp atau Instagram untuk menanyakan ketersediaan tanggal, harga promo menginap, dan kebutuhan selama di Bali.
+          <p class="lead-text" data-i18n="resLead">
+            Contact Villa Naira’s management team directly via WhatsApp or Instagram to check availability, best seasonal rates, and special stay requests.
           </p>
 
           <div class="map-embed-card">
             <iframe
-              title="Peta Lokasi Villa Naira di Google Maps"
-              src="https://maps.google.com/maps?q=-8.5696173,115.2119944&hl=id&z=16&output=embed"
+              title="Villa Naira Location Map on Google Maps"
+              src="https://maps.google.com/maps?q=-8.5696173,115.2119944&hl=en&z=16&output=embed"
               loading="lazy"
               referrerpolicy="no-referrer-when-downgrade"
               allowfullscreen
@@ -682,24 +705,24 @@
 
           <div class="info-list">
             <div class="info-item">
-              <span class="info-item__title">Alamat Lengkap</span>
+              <span class="info-item__title" data-i18n="infoAddrLbl">Full Address</span>
               <span class="info-item__val">Gg. Drupadi No.7, Sibang Gede, Kec. Abiansemal, Kabupaten Badung, Bali 80352</span>
             </div>
             <div class="info-item">
-              <span class="info-item__title">WhatsApp / Telepon Resmi</span>
+              <span class="info-item__title" data-i18n="infoWaLbl">Official WhatsApp / Phone</span>
               <span class="info-item__val">
                 <a href="https://wa.me/6281238355725" target="_blank" rel="noopener noreferrer" class="text-link">0812-3835-5725</a>
               </span>
             </div>
             <div class="info-item">
-              <span class="info-item__title">Instagram Resmi</span>
+              <span class="info-item__title" data-i18n="infoIgLbl">Official Instagram</span>
               <span class="info-item__val">
                 <a href="https://www.instagram.com/villanaira_?igsh=MXZ4djYzY3NpOXdscg==" target="_blank" rel="noopener noreferrer" class="text-link">@villanaira_</a>
               </span>
             </div>
             <div class="info-item">
-              <span class="info-item__title">Jam Operasional</span>
-              <span class="info-item__val">Buka 24 Jam (Setiap Hari)</span>
+              <span class="info-item__title" data-i18n="infoHoursLbl">Operating Hours</span>
+              <span class="info-item__val" data-i18n="infoHoursVal">Open 24 Hours (Daily)</span>
             </div>
           </div>
 
@@ -709,67 +732,71 @@
               target="_blank"
               rel="noopener noreferrer"
               class="btn btn--outline btn--sm"
+              data-i18n="btnMaps"
             >
-              Buka Rute Google Maps
+              Open Google Maps Directions
             </a>
             <a
               href="https://www.instagram.com/villanaira_?igsh=MXZ4djYzY3NpOXdscg=="
               target="_blank"
               rel="noopener noreferrer"
               class="btn btn--outline btn--sm"
+              data-i18n="btnIg"
             >
-              Kunjungi Instagram @villanaira_
+              Visit Instagram @villanaira_
             </a>
           </div>
         </div>
 
         <div class="booking-form-card reveal">
-          <h3>Cek Ketersediaan &amp; Tarif</h3>
-          <p class="booking-form-card__sub">Pilih tanggal rencana menginap Anda, lalu kirim pesan langsung ke WhatsApp resmi Villa Naira (<strong>0812-3835-5725</strong>).</p>
+          <h3 data-i18n="formTitle">Check Availability &amp; Rates</h3>
+          <p class="booking-form-card__sub" data-i18n-html="formSub">
+            Select your preferred dates and send an instant inquiry directly to Villa Naira’s official WhatsApp (<strong>0812-3835-5725</strong>).
+          </p>
 
           <form id="bookingForm" class="booking-form">
             <div class="form-row">
               <div class="form-field">
-                <label for="checkinDate">Tanggal Check-in</label>
+                <label for="checkinDate" data-i18n="lblCheckin">Check-in Date</label>
                 <input type="date" id="checkinDate" name="checkin" required />
               </div>
               <div class="form-field">
-                <label for="checkoutDate">Tanggal Check-out</label>
+                <label for="checkoutDate" data-i18n="lblCheckout">Check-out Date</label>
                 <input type="date" id="checkoutDate" name="checkout" required />
               </div>
             </div>
 
             <div class="form-row">
               <div class="form-field">
-                <label for="guestName">Nama Lengkap</label>
-                <input type="text" id="guestName" name="name" placeholder="Contoh: Budi Santoso" minlength="2" maxlength="100" required />
+                <label for="guestName" data-i18n="lblName">Full Name</label>
+                <input type="text" id="guestName" name="name" placeholder="Example: John Smith" data-i18n-placeholder="phName" minlength="2" maxlength="100" required />
               </div>
               <div class="form-field">
-                <label for="guestCount">Jumlah Tamu</label>
+                <label for="guestCount" data-i18n="lblGuests">Number of Guests</label>
                 <select id="guestCount" name="guests">
-                  <option value="2">2 Tamu</option>
-                  <option value="4" selected>4 Tamu</option>
-                  <option value="6">6 Tamu</option>
-                  <option value="8">8 Tamu</option>
+                  <option value="2" data-i18n="guestOpt2">2 Guests</option>
+                  <option value="4" selected data-i18n="guestOpt4">4 Guests</option>
+                  <option value="6" data-i18n="guestOpt6">6 Guests</option>
+                  <option value="8" data-i18n="guestOpt8">8 Guests</option>
                 </select>
               </div>
             </div>
 
             <div class="form-field">
-              <label for="specialNotes">Catatan / Pertanyaan (Opsional)</label>
-              <textarea id="specialNotes" name="notes" rows="3" maxlength="500" placeholder="Contoh: Tanya harga promo akhir pekan, request extra bed, atau jam check-in..."></textarea>
+              <label for="specialNotes" data-i18n="lblNotes">Notes / Special Requests (Optional)</label>
+              <textarea id="specialNotes" name="notes" rows="3" maxlength="500" placeholder="Example: Weekend promo rate inquiry, extra bed request, or arrival time..." data-i18n-placeholder="phNotes"></textarea>
             </div>
 
             <div class="estimate-box" id="estimateBox">
               <div class="estimate-box__row">
-                <span>Durasi Menginap Dipilih</span>
-                <strong id="estimateNightsLabel">2 Malam</strong>
+                <span data-i18n="estDurationLbl">Selected Stay Duration</span>
+                <strong id="estimateNightsLabel">2 Nights</strong>
               </div>
-              <small>Tarif resmi dan ketersediaan kamar akan dikonfirmasi langsung oleh admin Villa Naira melalui WhatsApp.</small>
+              <small data-i18n="estNote">Official rates and room availability will be confirmed directly by the Villa Naira host via WhatsApp.</small>
             </div>
 
             <button type="submit" class="btn btn--gold btn--full">
-              <span>Cek Harga &amp; Ketersediaan via WhatsApp</span>
+              <span data-i18n="btnSubmit">Check Rates &amp; Availability via WhatsApp</span>
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
                 <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
@@ -778,14 +805,14 @@
 
           <div class="booking-feedback" id="bookingFeedback" hidden>
             <div class="booking-feedback__head">
-              <strong>Pesan Reservasi Siap Dikirim ke Villa Naira</strong>
-              <button type="button" id="closeFeedbackBtn" aria-label="Tutup ringkasan">&times;</button>
+              <strong data-i18n="fbTitle">Reservation Inquiry Ready for Villa Naira</strong>
+              <button type="button" id="closeFeedbackBtn" aria-label="Close summary">&times;</button>
             </div>
             <div class="db-status" id="bookingDbStatus" hidden></div>
             <p id="bookingSummaryText"></p>
             <div class="booking-feedback__actions">
-              <a href="#" target="_blank" rel="noopener noreferrer" id="waDirectLink" class="btn btn--gold btn--sm">Buka WhatsApp (0812-3835-5725)</a>
-              <button type="button" id="copySummaryBtn" class="btn btn--outline btn--sm">Salin Teks</button>
+              <a href="#" target="_blank" rel="noopener noreferrer" id="waDirectLink" class="btn btn--gold btn--sm" data-i18n="btnOpenWa">Open WhatsApp (0812-3835-5725)</a>
+              <button type="button" id="copySummaryBtn" class="btn btn--outline btn--sm" data-i18n="btnCopy">Copy Text</button>
             </div>
           </div>
         </div>
@@ -798,19 +825,19 @@
     <div class="container footer__inner">
       <div class="footer__brand">
         <span class="brand__name">Villa Naira</span>
-        <p>Gg. Drupadi No.7, Sibang Gede, Kec. Abiansemal, Kabupaten Badung, Bali 80352 • WhatsApp: 0812-3835-5725</p>
+        <p data-i18n="footerDesc">Gg. Drupadi No.7, Sibang Gede, Abiansemal, Badung Regency, Bali 80352 • WhatsApp: 0812-3835-5725</p>
       </div>
 
       <div class="footer__links">
-        <a href="#tentang">Tentang</a>
-        <a href="#galeri">Galeri Foto</a>
-        <a href="#video-tur">Video Tur</a>
-        <a href="#fasilitas">Fasilitas</a>
-        <a href="#reservasi">Reservasi</a>
+        <a href="#tentang" data-i18n="navAbout">About</a>
+        <a href="#galeri" data-i18n="navGallery">Photo Gallery</a>
+        <a href="#video-tur" data-i18n="navVideo">Video Tour</a>
+        <a href="#fasilitas" data-i18n="navFacilities">Facilities</a>
+        <a href="#reservasi" data-i18n="navReserve">Location &amp; Booking</a>
       </div>
 
       <div class="footer__copy">
-        <span>&copy; <span id="currentYear"></span> Villa Naira Bali. All Rights Reserved.</span>
+        <span>&copy; <span id="currentYear"></span> <span data-i18n="footerCopy">Villa Naira Bali. All Rights Reserved.</span></span>
       </div>
     </div>
   </footer>
@@ -820,19 +847,19 @@
     <div class="lightbox__backdrop" id="lightboxBackdrop"></div>
     <div class="lightbox__dialog">
       <header class="lightbox__header">
-        <div class="lightbox__counter" id="lightboxCounter">1 / 6</div>
-        <button type="button" class="lightbox__close" id="lightboxClose" aria-label="Tutup galeri">&times;</button>
+        <div class="lightbox__counter" id="lightboxCounter">1 / 10</div>
+        <button type="button" class="lightbox__close" id="lightboxClose" aria-label="Close gallery">&times;</button>
       </header>
 
       <div class="lightbox__stage">
-        <button type="button" class="lightbox__nav lightbox__nav--prev" id="lightboxPrev" aria-label="Foto sebelumnya">
+        <button type="button" class="lightbox__nav lightbox__nav--prev" id="lightboxPrev" aria-label="Previous photo">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
             <path d="M15 18l-6-6 6-6" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
         </button>
 
         <figure class="lightbox__figure">
-          <div class="lightbox__media" id="lightboxMedia">
+          <div class="lightbox__media" id="lightboxMedia" data-loading-text="Loading photo...">
             <img alt="" id="lightboxImg" decoding="async" />
           </div>
           <figcaption class="lightbox__caption">
@@ -842,14 +869,14 @@
           </figcaption>
         </figure>
 
-        <button type="button" class="lightbox__nav lightbox__nav--next" id="lightboxNext" aria-label="Foto berikutnya">
+        <button type="button" class="lightbox__nav lightbox__nav--next" id="lightboxNext" aria-label="Next photo">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
             <path d="M9 18l6-6-6-6" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
         </button>
       </div>
 
-      <div class="lightbox__thumbs" id="lightboxThumbs" aria-label="Pilih foto galeri"></div>
+      <div class="lightbox__thumbs" id="lightboxThumbs" aria-label="Choose gallery photo"></div>
     </div>
   </div>
 
