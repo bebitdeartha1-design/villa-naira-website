@@ -1,0 +1,9 @@
+.git/
+.gitignore
+.surgeignore
+.firebaserc
+firebase.json
+firestore.rules
+firestore.indexes.json
+firebase-debug.log
+README.md
