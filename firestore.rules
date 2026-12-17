@@ -18,7 +18,7 @@ service cloud.firestore {
     //   - guestName: string (required, 2..100 chars) - Guest full name
     //   - checkinDate: string (required, 10 chars, YYYY-MM-DD) - Check-in date
     //   - checkoutDate: string (required, 10 chars, YYYY-MM-DD) - Check-out date
-    //   - nights: int (required, 1..60) - Number of nights
+    //   - nights: int (required, 1..2000) - Number of nights (supports nightly & multi-year leases)
     //   - guestCount: int (required, 1..12) - Number of guests
     //   - notes: string (required, 0..500 chars) - Optional guest notes (may be "")
     //   - status: string (required, must be 'pending' on create) - Inquiry status
@@ -35,28 +35,6 @@ service cloud.firestore {
     // ===============================================================
     // Helper Functions
     // ===============================================================
-
-    // Check if the request is authenticated
-    function isAuthenticated() {
-      return request.auth != null;
-    }
-
-    // Check if authenticated user owns the specified userId
-    function isOwner(userId) {
-      return isAuthenticated() && request.auth.uid == userId;
-    }
-
-    // Verify uid has not been spoofed on create
-    function uidUnchanged() {
-      return !('uid' in request.resource.data) ||
-        request.resource.data.uid == request.auth.uid;
-    }
-
-    // Ensure uid cannot be modified on update
-    function uidNotModified() {
-      return !('uid' in request.resource.data) ||
-        request.resource.data.uid == resource.data.uid;
-    }
 
     // Validate that the document contains only allowed fields
     function hasOnlyAllowedFields(data, fields) {
@@ -108,7 +86,7 @@ service cloud.firestore {
         validStringLength(data.guestName, 2, 100) &&
         isValidDateYMD(data.checkinDate) &&
         isValidDateYMD(data.checkoutDate) &&
-        data.nights is int && data.nights >= 1 && data.nights <= 60 &&
+        data.nights is int && data.nights >= 1 && data.nights <= 2000 &&
         data.guestCount is int && data.guestCount >= 1 && data.guestCount <= 12 &&
         validStringLength(data.notes, 0, 500) &&
         data.status is string && data.status == 'pending' &&

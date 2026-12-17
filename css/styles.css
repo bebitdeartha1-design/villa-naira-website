@@ -787,6 +787,58 @@ button {
 }
 
 /* ==========================================================================
+   GREEN SCHOOL LONG-TERM LIVING SPOTLIGHT
+   ========================================================================== */
+.gs-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.25rem;
+}
+
+.gs-card {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: var(--radius-md);
+  padding: 1.75rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  transition: transform var(--transition), border-color var(--transition), background-color var(--transition);
+}
+
+.gs-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(236, 198, 146, 0.55);
+  background: rgba(255, 255, 255, 0.09);
+}
+
+.gs-card__num {
+  font-family: var(--font-display);
+  font-size: 1.9rem;
+  font-weight: 600;
+  color: #ecc692;
+  line-height: 1;
+}
+
+.gs-card h3 {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #fff;
+  line-height: 1.3;
+}
+
+.gs-card p {
+  font-size: 0.88rem;
+  color: var(--text-light-muted);
+}
+
+.gs-cta-row {
+  margin-top: 2.25rem;
+  display: flex;
+  justify-content: flex-start;
+}
+
+/* ==========================================================================
    BENTO GALLERY SHOWCASE
    ========================================================================== */
 .gallery-header-right {
@@ -1947,7 +1999,8 @@ button {
   }
 
   .amenities-grid,
-  .reviews-grid {
+  .reviews-grid,
+  .gs-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 }
@@ -2034,6 +2087,7 @@ button {
   .facility-specs,
   .amenities-grid,
   .reviews-grid,
+  .gs-grid,
   .form-row {
     grid-template-columns: 1fr;
   }

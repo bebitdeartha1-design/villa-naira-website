@@ -41,7 +41,7 @@ export async function saveReservationToFirestore({
   try {
     const cleanName = String(guestName || '').trim().slice(0, 100);
     const cleanNotes = String(notes || '').trim().slice(0, 500);
-    const safeNights = Math.min(60, Math.max(1, parseInt(nights, 10) || 1));
+    const safeNights = Math.min(2000, Math.max(1, parseInt(nights, 10) || 1));
     const safeGuests = Math.min(12, Math.max(1, parseInt(guestCount, 10) || 2));
 
     const docRef = await addDoc(collection(db, 'reservations'), {

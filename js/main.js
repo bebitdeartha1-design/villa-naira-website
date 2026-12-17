@@ -528,27 +528,34 @@ function initLightbox() {
   });
 }
 
-/* ---------------- Booking Estimator & WhatsApp Form ---------------- */
-function calculateNights() {
-  const checkinInput = document.getElementById('checkinDate');
-  const checkoutInput = document.getElementById('checkoutDate');
-  if (!checkinInput || !checkoutInput) return 2;
-  const start = new Date(checkinInput.value);
-  const end = new Date(checkoutInput.value);
-  const diffMs = end - start;
-  const nights = Math.round(diffMs / (1000 * 60 * 60 * 24));
-  return nights > 0 ? nights : 1;
+/* ---------------- Booking Estimator & WhatsApp Form (Yearly Lease) ---------------- */
+function getSelectedLeaseMeta() {
+  const leaseSelect = document.getElementById('leaseTerm');
+  const days = leaseSelect ? parseInt(leaseSelect.value, 10) || 365 : 365;
+  const t = getDict();
+  const labelMap = {
+    365: t.leaseOpt1,
+    730: t.leaseOpt2,
+    1095: t.leaseOpt3,
+    1: t.leaseOptView,
+  };
+  return {
+    days,
+    label: labelMap[days] || t.leaseOpt1,
+  };
+}
+
+function computeEndDateYMD(startYmd, days) {
+  const d = new Date(startYmd);
+  if (Number.isNaN(d.getTime())) return startYmd;
+  d.setDate(d.getDate() + days);
+  return d.toISOString().split('T')[0];
 }
 
 function updateStayDurationLabel() {
   const nightsLabel = document.getElementById('estimateNightsLabel');
   if (!nightsLabel) return;
-  const nights = calculateNights();
-  const t = getDict();
-  const unit = nights === 1 ? t.nightSingular : t.nightPlural;
-  nightsLabel.textContent = currentLang === 'ja' || currentLang === 'ko' || currentLang === 'zh'
-    ? `${nights}${unit}`
-    : `${nights} ${unit}`;
+  nightsLabel.textContent = getSelectedLeaseMeta().label;
 }
 
 function renderBookingFeedback(state) {
@@ -570,16 +577,19 @@ function renderBookingFeedback(state) {
     dbStatusEl.hidden = false;
   }
 
-  const nightUnit = state.nights === 1 ? t.nightSingular : t.nightPlural;
-  const nightsText = currentLang === 'ja' || currentLang === 'ko' || currentLang === 'zh'
-    ? `${state.nights}${nightUnit}`
-    : `${state.nights} ${nightUnit}`;
+  const leaseLabelMap = {
+    365: t.leaseOpt1,
+    730: t.leaseOpt2,
+    1095: t.leaseOpt3,
+    1: t.leaseOptView,
+  };
+  const leaseText = leaseLabelMap[state.nights] || t.leaseOpt1;
 
   const message = [
     t.waGreeting,
     `${t.waName} ${state.name}`,
     `${t.waCheckin} ${state.checkin}`,
-    `${t.waCheckout} ${state.checkout} (${nightsText})`,
+    `${t.waCheckout} ${leaseText}`,
     `${t.waGuests} ${state.guests} ${t.waGuestsUnit}`,
     state.notes ? `${t.waNotes} ${state.notes}` : null,
     state.dbResult?.ok ? `${t.waRef} ${state.dbResult.id}` : null,
@@ -595,48 +605,33 @@ function renderBookingFeedback(state) {
 function initBookingForm() {
   const form = document.getElementById('bookingForm');
   const checkinInput = document.getElementById('checkinDate');
-  const checkoutInput = document.getElementById('checkoutDate');
+  const leaseSelect = document.getElementById('leaseTerm');
   const feedbackEl = document.getElementById('bookingFeedback');
   const summaryTextEl = document.getElementById('bookingSummaryText');
   const copyBtn = document.getElementById('copySummaryBtn');
   const closeFeedbackBtn = document.getElementById('closeFeedbackBtn');
 
-  if (!form || !checkinInput || !checkoutInput) return;
+  if (!form || !checkinInput || !leaseSelect) return;
 
   const today = new Date();
-  const tomorrow = new Date(today);
-  tomorrow.setDate(today.getDate() + 1);
-  const plusThree = new Date(today);
-  plusThree.setDate(today.getDate() + 3);
+  const nextMonth = new Date(today);
+  nextMonth.setDate(today.getDate() + 14);
 
   const formatInputDate = (date) => date.toISOString().split('T')[0];
   checkinInput.min = formatInputDate(today);
-  checkinInput.value = formatInputDate(tomorrow);
-  checkoutInput.min = formatInputDate(tomorrow);
-  checkoutInput.value = formatInputDate(plusThree);
+  checkinInput.value = formatInputDate(nextMonth);
 
-  checkinInput.addEventListener('change', () => {
-    const start = new Date(checkinInput.value);
-    const end = new Date(checkoutInput.value);
-    if (end <= start) {
-      const nextDay = new Date(start);
-      nextDay.setDate(start.getDate() + 1);
-      checkoutInput.value = formatInputDate(nextDay);
-    }
-    checkoutInput.min = checkinInput.value;
-    updateStayDurationLabel();
-  });
-
-  checkoutInput.addEventListener('change', updateStayDurationLabel);
+  leaseSelect.addEventListener('change', updateStayDurationLabel);
   updateStayDurationLabel();
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
-    const t = getDict();
     const name = document.getElementById('guestName').value.trim();
     const guests = document.getElementById('guestCount').value;
-    const notes = document.getElementById('specialNotes').value.trim();
-    const nights = calculateNights();
+    const rawNotes = document.getElementById('specialNotes').value.trim();
+    const lease = getSelectedLeaseMeta();
+    const checkoutYmd = computeEndDateYMD(checkinInput.value, lease.days);
+    const notesForDb = `[${lease.label}] ${rawNotes}`.trim().slice(0, 500);
     const submitBtn = form.querySelector('button[type="submit"]');
     const submitLabel = submitBtn?.querySelector('span');
 
@@ -648,10 +643,10 @@ function initBookingForm() {
     const dbResult = await saveReservationToFirestore({
       guestName: name,
       checkinDate: checkinInput.value,
-      checkoutDate: checkoutInput.value,
-      nights,
+      checkoutDate: checkoutYmd,
+      nights: lease.days,
       guestCount: guests,
-      notes,
+      notes: notesForDb,
     });
 
     if (submitBtn) submitBtn.disabled = false;
@@ -660,10 +655,10 @@ function initBookingForm() {
     lastBookingState = {
       name,
       checkin: checkinInput.value,
-      checkout: checkoutInput.value,
-      nights,
+      checkout: checkoutYmd,
+      nights: lease.days,
       guests,
-      notes,
+      notes: rawNotes,
       dbResult,
     };
 
