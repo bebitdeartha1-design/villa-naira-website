@@ -2,7 +2,8 @@
 
 Website resmi **Villa Naira** di Sibang Gede, Abiansemal, Kabupaten Badung, Bali.
 
-- **Website Live (Surge.sh):** https://villa-naira-bali.surge.sh
+- **Website Live Utama (Surge.sh):** https://villanaira.surge.sh
+- **Website Live Alternatif (Surge.sh):** https://villa-naira-bali.surge.sh
 - **Database (Firebase Cloud Firestore):** Project `villa-naira-bali` (`reservations` & `reviews`)
 - **Kontak WhatsApp:** `0812-3835-5725`
 - **Instagram:** [@villanaira_](https://www.instagram.com/villanaira_?igsh=MXZ4djYzY3NpOXdscg==)
