@@ -4,5 +4,20 @@
     "indexes": "firestore.indexes.json",
     "database": "(default)",
     "location": "asia-southeast2"
+  },
+  "hosting": {
+    "site": "villanaira",
+    "public": ".",
+    "ignore": [
+      "firebase.json",
+      "firestore.rules",
+      "firestore.indexes.json",
+      "CNAME",
+      "README.md",
+      "**/.*",
+      "**/node_modules/**"
+    ],
+    "cleanUrls": true,
+    "trailingSlash": false
   }
 }
