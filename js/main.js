@@ -5,8 +5,8 @@
 import {
   saveReservationToFirestore,
   fetchPublishedReviews,
-} from './firebase-service.js?v=20261225b';
-import { SUPPORTED_LANGUAGES, TRANSLATIONS } from './i18n.js?v=20261225b';
+} from './firebase-service.js?v=20261225c';
+import { SUPPORTED_LANGUAGES, TRANSLATIONS } from './i18n.js?v=20261225c';
 
 const VILLA_CONFIG = {
   name: 'Villa Naira',
