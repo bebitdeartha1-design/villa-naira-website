@@ -48,6 +48,8 @@
 html {
   scroll-behavior: smooth;
   font-size: 16px;
+  max-width: 100%;
+  overflow-x: clip;
 }
 
 body {
@@ -56,7 +58,23 @@ body {
   color: var(--text-primary);
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+main,
+.section {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+.hero__content > *,
+.intro__grid > *,
+.facility-spotlight > *,
+.video-showcase > *,
+.booking-grid > *,
+.section-header--split > * {
+  min-width: 0;
 }
 
 img {
@@ -2010,10 +2028,17 @@ button {
     padding: 4rem 0;
   }
 
+  .btn {
+    white-space: normal;
+    text-align: center;
+    line-height: 1.35;
+    max-width: 100%;
+  }
+
   .nav-links {
     position: fixed;
     top: 0;
-    right: -100%;
+    right: 0;
     width: min(300px, 82vw);
     height: 100vh;
     background: var(--bg-dark);
@@ -2022,12 +2047,26 @@ button {
     align-items: flex-start;
     padding: 5.5rem 2rem 2rem;
     gap: 1.4rem;
-    transition: right 0.35s ease;
+    transform: translateX(105%);
+    visibility: hidden;
+    pointer-events: none;
+    transition: transform 0.35s ease, visibility 0.35s ease;
     box-shadow: -12px 0 40px rgba(0, 0, 0, 0.35);
+    z-index: 140;
   }
 
   .nav-links.is-open {
-    right: 0;
+    transform: translateX(0);
+    visibility: visible;
+    pointer-events: auto;
+  }
+
+  .booking-form-card {
+    padding: 1.6rem 1.25rem;
+  }
+
+  .review-featured-card {
+    padding: 1.6rem 1.25rem;
   }
 
   .nav-cta-mobile {
@@ -2110,5 +2149,55 @@ button {
 
   .lightbox__nav--next {
     right: 0.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    width: min(var(--container-max), calc(100% - 1.5rem));
+  }
+
+  .navbar__inner {
+    gap: 0.5rem;
+  }
+
+  .brand {
+    gap: 0.5rem;
+    min-width: 0;
+  }
+
+  .brand__mark {
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+  }
+
+  .brand__name {
+    font-size: 1.2rem;
+  }
+
+  .brand__sub {
+    font-size: 0.58rem;
+    letter-spacing: 0.12em;
+  }
+
+  .navbar__actions {
+    gap: 0.4rem;
+    flex-shrink: 0;
+  }
+
+  .lang-btn {
+    padding: 0.38rem 0.6rem;
+    font-size: 0.75rem;
+  }
+
+  .menu-toggle {
+    width: 34px;
+    height: 34px;
+    padding: 5px;
+  }
+
+  .hero__specs-bar {
+    padding-inline: 0;
   }
 }
